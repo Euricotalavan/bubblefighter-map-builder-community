@@ -1,0 +1,9 @@
+__pycache__/
+.godot/
+*.pyc
+*.pck
+*.pkn
+*.exe
+*.dll
+Recovery/
+Projects/
