@@ -1,7 +1,7 @@
 extends Node3D
 
 const World = preload("res://world.gd")
-const VERSION = "1.1.0-beta1-rc.1"
+const VERSION = "1.1.0-beta1-rc.2"
 const SCALE = 0.1
 const HEIGHT = 1.35
 const RADIUS = 0.28

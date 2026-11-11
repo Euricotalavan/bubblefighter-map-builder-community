@@ -11,6 +11,7 @@ var target:Control
 var card:PanelContainer
 var title:Label
 var instructions:Label
+var setup_button:Button
 var status:Label
 var next_button:Button
 var back_button:Button
@@ -48,6 +49,7 @@ func setup(h):
     instructions=make_label(15,Color.WHITE);status=make_label(13,Color("#a1e2e9"));detail=make_label(13,Color("#d5dce2"));detail.hide()
     var row=HFlowContainer.new();layout_box.add_child(row)
     back_button=button(row,"上一步",back);next_button=button(row,"下一步",advance);hint_button=button(row,"卡住了？",toggle_hint);button(row,"略過",skip);button(row,"暫停",stop)
+    setup_button=button(row,"如何導入原生庫？",func():host.workbench.onboarding.open());setup_button.hide()
     portal=ReferenceRect.new();portal.editor_only=false;portal.border_color=Color("#ffd563");portal.border_width=3;portal.mouse_filter=Control.MOUSE_FILTER_IGNORE;portal.hide();add_child(portal)
 func make_label(px,col):
     var l=Label.new();l.add_theme_font_size_override("font_size",px);l.add_theme_color_override("font_color",col);l.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;l.mouse_filter=Control.MOUSE_FILTER_IGNORE;layout_box.add_child(l);return l
@@ -172,7 +174,7 @@ func prompt(msg,control=null,pane="",scene=false):
     return [msg,control,pane,scene]
 func instruction():
     if index in [0,1] and not FileAccess.file_exists(OS.get_environment("BF_OBJECT_LIBRARY").path_join("catalogue.sqlite")):
-        return prompt("這關需要自備原生物件庫（BFMB_LIBRARY）。目前可按「略過」接著學放積木；略過不算通過。",find_button("略過"))
+        return prompt("先按「如何導入原生庫？」選擇自己的庫。沒有素材也可以略過；不會算作完成。",setup_button)
     if index==5 and not FileAccess.file_exists(OS.get_environment("BFMB_NATIVE_ASSETS").path_join("native_exit_source.json.gz")):
         return prompt("這關需要自備逐出口原生材料（BFMB_NATIVE_ASSETS）。可以按「略過」繼續量測，這關不算通過。",find_button("略過"))
     var l=host.library_browser;var d=host.design_tools;var edit=host.editing_tools
@@ -230,6 +232,7 @@ func reveal_pane(name):
         if host.workspace_inspector_tabs.get_tab_title(i)==name:host.productivity.show_tab(i);return
 func tick():
     if not active:return
+    setup_button.visible=index in [0,1]
     var done=completed();var guide=instruction();var key=str(index)+"|"+str(guide[0])
     if key!=stage_key:
         stage_key=key;reveal_pane(str(guide[2]));guide=instruction();last_target=0

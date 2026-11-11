@@ -8,9 +8,8 @@ if str(home)==home.anchor or home==Path.home().resolve() or home.is_relative_to(
 if len(sys.argv)<2:sys.exit(__doc__)
 env=dict(os.environ,BFMB_HOME=str(home),BFMB_PYTHON=sys.executable,PYTHONDONTWRITEBYTECODE="1")
 for k in ("BFMAP_QA_DIR","BF_OBJECT_LIBRARY","BF_SAFETY_STORE","BF_COMPONENTS_STORE"):env.pop(k,None)
-lib=os.environ.get("BFMB_LIBRARY","").strip()
-if lib and not (Path(lib)/"catalogue.sqlite").is_file():sys.exit("BFMB_LIBRARY must contain catalogue.sqlite (a compatible local Map Builder library, not the game folder).")
-env["BF_OBJECT_LIBRARY"]=str(Path(lib).resolve() if lib else home/"ObjectLibrary")
+from backend.library_setup import effective
+env["BF_OBJECT_LIBRARY"],_ = effective(home,os.environ)
 assets=os.environ.get("BFMB_NATIVE_ASSETS","").strip()
 if assets:
  a=Path(assets).resolve()

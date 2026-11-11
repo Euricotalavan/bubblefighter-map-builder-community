@@ -73,7 +73,7 @@ func _ready():
     workspace_write_root=OS.get_environment("BFMB_HOME") if not OS.get_environment("BFMB_HOME").is_empty() else ProjectSettings.globalize_path("user://")
     DirAccess.make_dir_recursive_absolute(workspace_write_root.path_join("Projects"))
     save_root=workspace_write_root.path_join("Projects")
-    DisplayServer.window_set_title("泡泡戰士 MAP BUILDER · v1.1 beta1 RC1（開發中）")
+    DisplayServer.window_set_title("泡泡戰士 MAP BUILDER · v1.1 beta1 RC2（開發中）")
     workspace_layout()
     workspace_set_mode("2D")
     workspace_fit()
@@ -129,7 +129,7 @@ func workspace_layout():
     top[0].offset_left=8;top[0].offset_right=-8;top[0].offset_top=8
     var branding=HBoxContainer.new();top[1].add_child(branding)
     workspace_label(branding,"MAP BUILDER",20)
-    workspace_label(branding,"  v1.1 beta1 RC1  /  整版開發中",13).modulate=Color("83c9eb")
+    workspace_label(branding,"  v1.1 beta1 RC2  /  整版開發中",13).modulate=Color("83c9eb")
     workspace_title=workspace_label(branding,"",13);workspace_title.size_flags_horizontal=Control.SIZE_EXPAND_FILL
     workspace_title.horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT;workspace_title.clip_text=true
     workbench.entry_button=Button.new();workbench.entry_button.text="建圖教學";branding.add_child(workbench.entry_button);workbench.entry_button.pressed.connect(workbench.open_lesson);workbench.entry_button.name="TutorialEntry";workbench.entry_button.tooltip_text="進入教學頁；不直接更換你的工程。"
@@ -501,6 +501,7 @@ func workspace_create_exit(config={}):
     request_job("exit-wall-create","",params)
 
 func bridge_result(action,result):
+    if action in ["library-inspect","library-remember"]:workbench.onboarding.result(action,result);return
     if action=="catalogue-search":
         workspace_full_inflight=false;workspace_full_apply(result);return
     super.bridge_result(action,result)
@@ -533,6 +534,7 @@ func bridge_result(action,result):
         rebuild_object_list();show_inspector()
 
 func bridge_error(action,message):
+    if action in ["library-inspect","library-remember"]:workbench.onboarding.failed(message);return
     if action in ["design-tool","workshop-tool"]:design_tools.pending={}
     if action.begins_with("component-"):editing_tools.component_pending={}
     if action=="catalogue-search":

@@ -11,6 +11,7 @@ var defaults={}
 var last_environment=""
 var tutorial_checks=[]
 var guide=preload("res://tutorial_spotlight.gd").new()
+var onboarding=preload("res://native_library_lesson.gd").new()
 var tutorial_status:Label
 var practice_origin={}
 var entry_button:Button
@@ -26,6 +27,8 @@ func setup(h):
     ambient=field(box,"環境光",defaults.ambient,0,4);sunlight=field(box,"主光強度",defaults.sunlight,0,8);elevation=field(box,"主光仰角",defaults.elevation,-89,89);azimuth=field(box,"主光方向",defaults.azimuth,-180,180);color=ColorPickerButton.new();color.color=Color(defaults.color);box.add_child(color)
     button(box,"保存本工程的預覽照明",save_environment);button(box,"重設預覽照明",reset_environment)
     box=page("任務教學");label=Label.new();label.text="先進入獨立練習，再跟著聚光燈實際建圖。練習的個人分類和最近使用不會寫回物件庫。想保留成果，請將練習另存新檔。";label.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART;box.add_child(label)
+    onboarding.setup(host)
+    button(box,"課前｜導入原生地圖庫",onboarding.open)
     button(box,"建立獨立練習並開始教學",create_practice)
     button(box,"繼續目前練習的引導",resume_practice)
     button(box,"結束練習並返回原工程",return_to_original)

@@ -111,6 +111,9 @@ def execute(r):
  if action=='catalogue-cards':
   from library_cards import execute as render_cards
   return render_cards(r)
+ if action in ('library-inspect','library-remember'):
+  from library_setup import inspect,remember
+  return remember(r['library_path'],os.environ['BFMB_HOME']) if action=='library-remember' else inspect(r['library_path'])
  if action=='catalogue-search':
   from full_catalogue import search
   return search(r)
@@ -151,7 +154,7 @@ def execute(r):
 
 def main():
  path=Path(sys.argv[1]);r=json.loads(path.read_text('utf-8'));response=Path(r['response'])
- try:out=dict(ok=True,action=r['action'],result=execute(r),editor_version='1.1.0-beta1-rc.1',backend_version=e.VERSION)
+ try:out=dict(ok=True,action=r['action'],result=execute(r),editor_version='1.1.0-beta1-rc.2',backend_version=e.VERSION)
  except Exception as ex:
   recovery=Path(r['work'])/'legacy-return.bfmap.json'
   out=dict(ok=False,action=r.get('action'),error=str(ex),traceback=traceback.format_exc(),recovery_scene=str(recovery) if recovery.exists() else None)

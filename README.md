@@ -1,4 +1,4 @@
-# Map Builder 1.1 · Beta 1 社群候選版 · RC1
+# Map Builder 1.1 · Beta 1 社群候選版 · RC2
 
 這是公開測試的社群版原始碼，不是遊戲或含官方素材的編輯器安裝包。
 需要 Godot 4.5.1、Python 3.12、Pillow。在專用虛擬環境執行 `python -m pip install -r requirements.txt`，然後執行 `python run.py "你的 Godot 執行檔完整路徑"`。
@@ -6,11 +6,15 @@
 
 不附官方模型、貼圖、原生全庫、商用遊戲包、匯出封包器、官方動畫或舊 Git 歷史。不要將遊戲安裝目錄指定為資料目錄。與原生讀取／匯出有關的功能在沒有相容輸入或工具時不視為可用。本候選不代表以上功能已完成公共發行驗收。
 
+## 第一次導入原生地圖庫？
+
+先按 **建圖教學 → 課前｜導入原生地圖庫**，或看[完整步驟：接入物件庫／從遊戲讀取一張圖](docs/native-library.md)。已有相容庫可直接在編輯器選資料夾，不必設環境變數。
+
 如已有可使用的 Map Builder 離線物件庫，將 BFMB_LIBRARY 指向同時含 catalogue.sqlite、models/、textures/ 的資料夾，再啟動。索引唯讀開啟，不會把整庫複製到社群版或上傳。這個選項不是從遊戲包產生索引的工具。
 進階教學的逐出口重生牆另需自備相容版本的來源材料：將 BFMB_NATIVE_ASSETS 指向含 native_exit_source.json.gz 與 native/library.json 的來源資料夾。它與 Projects 分開；不會下載或隨此程式散布。
 
 ## 版本與快照
 
-[更新紀錄與編輯器實際畫面](https://euricotalavan.github.io/bubblefighter-map-builder/#snapshots) · [固定版本 v1.1.0-beta1-rc.1](https://github.com/Euricotalavan/bubblefighter-map-builder-community/tree/v1.1.0-beta1-rc.1)
+[更新紀錄與編輯器實際畫面](https://euricotalavan.github.io/bubblefighter-map-builder/#snapshots) · [固定版本 v1.1.0-beta1-rc.2](https://github.com/Euricotalavan/bubblefighter-map-builder-community/tree/v1.1.0-beta1-rc.2)
 
 這是預發行版，不是遊戲安裝程式。目前未為本專案的程式碼指定開源授權；第三方項目依各自聲明。

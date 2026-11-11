@@ -630,7 +630,7 @@ func request_job(action,path="",parameters={}):
     job_view={"edit":edit_mode,"overview":overview,"top":overview_top,"span":view_span,"center":view_center}
     var folder="user://Jobs/"+str(Time.get_unix_time_from_system()).replace(".","_")+"-"+str(Time.get_ticks_usec())
     DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(folder))
-    var scene_free=action in ["catalogue-search","catalogue-asset","map-index","map-layer","map-preview","storage-report","storage-clean-jobs","storage-clear-thumbnails","safety-list","component-list"]
+    var scene_free=action in ["library-inspect","library-remember","catalogue-search","catalogue-asset","map-index","map-layer","map-preview","storage-report","storage-clean-jobs","storage-clear-thumbnails","safety-list","component-list"]
     if path=="" and not scene_free:path=folder+"/project.bfmap.json";save_to(path)
     var request={"action":action,"scene_path":"" if scene_free else ProjectSettings.globalize_path(path),"work":ProjectSettings.globalize_path(folder),"response":ProjectSettings.globalize_path(folder+"/response.json"),"shared_data":ProjectSettings.globalize_path("user://V0State")}
     request.merge(parameters,true)

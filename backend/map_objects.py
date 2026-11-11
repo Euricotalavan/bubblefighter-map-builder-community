@@ -5,7 +5,16 @@ from PIL import Image
 import engine as e,wb_codec as wb
 from x_native import Document
 def digest(data):return hashlib.sha256(data).hexdigest()
-def seed():return json.loads(gzip.decompress((e.ASSETS/'map-object-index.json.gz').read_bytes()))
+def seed():
+ file=e.ASSETS/'map-object-index.json.gz'
+ return json.loads(gzip.decompress(file.read_bytes())) if file.is_file() else dict(names={},files=[],textures=[])
+
+def read_cli():
+ path=os.environ.get('BFMB_PACK_READER','').strip()
+ if path and not Path(path).is_absolute():raise ValueError('BFMB_PACK_READER 必須是自備可信工具的完整路徑。')
+ cli=Path(path) if path else e.CLI
+ if not cli.is_file():raise ValueError('社群版未附讀包工具；請自備相容的 PKNPacker.Cli 並設定 BFMB_PACK_READER，或從建圖教學連接離線物件庫。')
+ return cli
 def b64(data):return base64.b64encode(data).decode('ascii')
 class MapLibrary:
  def __init__(self,root,cache):
@@ -18,10 +27,10 @@ class MapLibrary:
   if p.returncode:raise ValueError('讀取素材失敗：'+p.stderr.decode('utf-8','replace')[-400:]+p.stdout.decode('utf-8','replace')[-400:])
   return p.stdout
  def refresh_index(self):
-  maps=[];textures=[];warnings=[]
+  cli=read_cli();maps=[];textures=[];warnings=[]
   for pack in sorted((self.root/'Packs').glob('*.pkn')):
    if not pack.name.lower().startswith(('maps','ddsmaps')):continue
-   try:listed=json.loads(self.command([e.CLI,'list',pack,'--quiet']))
+   try:listed=json.loads(self.command([cli,'list',pack,'--quiet']))
    except Exception as error:warnings.append(dict(package=pack.name,error=str(error)));continue
    for row in listed['results'][0]['entries']:
     path=row['path'].replace('\\','/');item=dict(path=path,package=pack.name,size=row['size'])
@@ -55,7 +64,7 @@ class MapLibrary:
   if Path(entry['package']).name!=entry['package'] or not pack.is_file():raise ValueError('來源資源包不存在')
   st=pack.stat();key=digest((str(self.root)+entry['package']+str(st.st_mtime_ns)+str(st.st_size)+entry['path']).encode());out=self.cache/(key+Path(entry['path']).suffix)
   if not out.exists():
-   tmp=self.cache/(key+'.pending');self.command([e.CLI,'extract',pack,'--entry',entry['path'],'--target',tmp,'--quiet']);tmp.replace(out)
+   tmp=self.cache/(key+'.pending');self.command([read_cli(),'extract',pack,'--entry',entry['path'],'--target',tmp,'--quiet']);tmp.replace(out)
   raw=out.read_bytes()
   # Cache is disposable; imported assets are stored inside the project, not here.
   files=sorted([p for p in self.cache.iterdir() if p.is_file() and not p.name.startswith('index-')],key=lambda p:p.stat().st_mtime);total=sum(p.stat().st_size for p in files)

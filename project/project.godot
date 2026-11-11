@@ -1,7 +1,7 @@
 config_version=5
 
 [application]
-config/name="BubbleFighter Map Builder 1.1 beta1 RC1"
+config/name="BubbleFighter Map Builder 1.1 beta1 RC2"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="BFMapBuilderCommunityBeta1RC"
 run/main_scene="res://main.tscn"
