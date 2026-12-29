@@ -1,5 +1,13 @@
 # Map Builder 1.1 · Beta 1 社群候選版 · RC2
 
+## 想從 Blender 匯出泡泡地圖？
+
+**[下載 Rabbit Bridge 1.0.0 外掛 ZIP](https://github.com/Euricotalavan/bubblefighter-map-builder-community/releases/download/blender-exporter-v1.0.0/RabbitBridge-1.0.0-Blender43-Windows-x64.zip)** · [安裝教學與原始碼](tools/blender-exporter/) · [發行說明與校驗碼](https://github.com/Euricotalavan/bubblefighter-map-builder-community/releases/tag/blender-exporter-v1.0.0)
+
+Windows x64、Blender 4.3.2。安裝後在 3D 視圖按 **N → 泡泡地图 → 另存练习场**。可離線匯出可編輯工程、原生資源與小地圖。工具不附遊戲素材和封包器，不改客戶端；不必另外安裝下方的編輯器。
+
+## 社群版編輯器
+
 這是公開測試的社群版原始碼，不是遊戲或含官方素材的編輯器安裝包。
 需要 Godot 4.5.1、Python 3.12、Pillow。在專用虛擬環境執行 `python -m pip install -r requirements.txt`，然後執行 `python run.py "你的 Godot 執行檔完整路徑"`。
 基本積木由程式產生，角色尺標是膠囊體。請另存至使用者目錄下的 BFMapBuilderCommunity/Projects。可用 BFMB_HOME 指定自己的專用資料目錄。
@@ -17,4 +25,4 @@
 
 [更新紀錄與編輯器實際畫面](https://euricotalavan.github.io/bubblefighter-map-builder/#snapshots) · [固定版本 v1.1.0-beta1-rc.2](https://github.com/Euricotalavan/bubblefighter-map-builder-community/tree/v1.1.0-beta1-rc.2)
 
-這是預發行版，不是遊戲安裝程式。目前未為本專案的程式碼指定開源授權；第三方項目依各自聲明。
+這是預發行版，不是遊戲安裝程式。編輯器本體未指定整體開源授權。[Rabbit Bridge 工具的授權](tools/blender-exporter/LICENSE)與[授權範圍](tools/blender-exporter/THIRD-PARTY.md)另見其目錄；第三方項目依各自聲明。

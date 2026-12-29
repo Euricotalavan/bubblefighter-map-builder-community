@@ -1,0 +1,13 @@
+# Local builds & test results; release artifacts are attached to a tagged release.
+*.zip
+*.whl
+*.sha256
+*.blend*
+*.bfmap.json
+__pycache__/
+.ruff_cache/
+test-kit/
+first-export/
+rebuilt/
+RabbitExport/
+RabbitBridge/bridge/vendor/
