@@ -1,5 +1,14 @@
 # Map Builder 1.1 · Beta 1 社群候選版 · RC2
 
+## Blender 匯出太大，想自己調面數？
+
+**Rabbit Kit 1.0.0** 是獨立腳本，不用裝外掛，也不用啟動編輯器。把 `.blend` 拖到 `01-scan.cmd`，找出面數最多的物件；修改 `tune.toml` 後拖到 `02-preview.cmd`，取得可繼續調整的副本。原檔不變。
+
+- [輕量版：只做模型體檢與減面](https://github.com/Euricotalavan/bubblefighter-map-builder-community/releases/download/rabbit-kit-v1.0.0/RabbitKit-Artist-1.0.0.zip) · [兩步說明](tools/rabbit-kit/LITE.txt)
+- [完整版：另含貼圖與地圖參數、離線原生匯出](https://github.com/Euricotalavan/bubblefighter-map-builder-community/releases/download/rabbit-kit-v1.0.0/RabbitKit-1.0.0-Windows-x64.zip) · [原始碼與操作](tools/rabbit-kit/) · [校驗碼](https://github.com/Euricotalavan/bubblefighter-map-builder-community/releases/tag/rabbit-kit-v1.0.0)
+
+Windows x64、Blender 4.3.2。三角面與輸出體積是離線數據，不代表實機幀率。
+
 ## 想從 Blender 匯出泡泡地圖？
 
 **[下載 Rabbit Bridge 1.0.0 外掛 ZIP](https://github.com/Euricotalavan/bubblefighter-map-builder-community/releases/download/blender-exporter-v1.0.0/RabbitBridge-1.0.0-Blender43-Windows-x64.zip)** · [安裝教學與原始碼](tools/blender-exporter/) · [發行說明與校驗碼](https://github.com/Euricotalavan/bubblefighter-map-builder-community/releases/tag/blender-exporter-v1.0.0)

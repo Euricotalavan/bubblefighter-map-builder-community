@@ -1,0 +1,25 @@
+{
+  "header_float_bits": 1203982336,
+  "image_sizes": {
+    "bigMap.png": [
+      492,
+      216
+    ],
+    "bigMapSingle.png": [
+      492,
+      216
+    ],
+    "miniMap.png": [
+      512,
+      512
+    ],
+    "miniMapSingle.png": [
+      512,
+      512
+    ],
+    "mapName.png": [
+      158,
+      18
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+Rabbit Kit · 模型体检轻量版 1.0.0　｜　简体中文
+
+只用来找面数大户、调整模型。不是插件，不联网，不需要地图编辑器或安装 Python。
+已用 Windows x64 + Blender 4.3.2 验证。先解压整个文件夹，不要在 ZIP 里直接点。
+
+【第一次】
+Blender 如果不在 C:\Program Files\Blender Foundation\Blender 4.3\blender.exe，
+请在两个 cmd 旁新建 blender.txt，只写一行你自己的 blender.exe 完整路径，不要加引号。
+也可以设置环境变量 BLENDER_EXE。请只用自己可信的程序和 .blend 文件。
+
+【两个动作】
+① 把 .blend 拖到 01-scan.cmd，或者双击选文件。
+   会在原文件旁新建 Rabbit-scan-日期 文件夹，生成 report.html 和 tune.toml。
+   看报告最上面的几件。如果“原网格”很小、“求值后”却很大，先看看细分、阵列有没有开太高。
+② 在同一目录用记事本打开 tune.toml。找一个确定没有碰撞的装饰，
+   把 keep_ratio = 1.0 改成 keep_ratio = 0.6，保存。含义是尝试保留 60%。
+   把 tune.toml 拖到 02-preview.cmd。会在旁边的新目录另存 preview.blend 和对比报告。
+   打开副本，选物体 → 扳手 → Rabbit · 可调减面。可以继续调、关闭或删掉修改器。
+   仍可用你自己的导出流程；注意导出时要使用修改器求值后的网格。
+
+【别踩坑】
+· 没标记不等于没碰撞。别给整张图套统一比例，先选几个面数最多的纯装饰试试。
+· 不要移动 tune.toml 或原文件。若 .blend 改过，重新做 ①。外链图片要留在原处。
+· 拒绝修改已标注的碰撞、重生墙及混合对象；动画、骨骼等也有保护。未标注的由你判断。
+· 表面积变化过大等情况会退回；如果全部退回，只留报告。别覆盖自己的源文件。
+· 减面会影响轮廓、UV 和法线，检查近景和远景后再用。同一机位重测游戏帧时间。
+· 这是非破坏性修改器，保留了原网格，.blend 文件本身不一定变小。
+· 报告不等于帧率。如果主要是贴图大、透明或材质太多，单减面也可能不够。
+
+不包含游戏文件、地图打包器、Blender、Python 或第三方二进制。
+本包仅含原创脚本与说明。Blender 及自带的 Python、NumPy 由使用者自备。
+需要独立导出游戏地图资源、按材质分件调整、比较贴图大小 → 下载完整版：
+https://github.com/Euricotalavan/bubblefighter-map-builder-community/releases/tag/rabbit-kit-v1.0.0
